@@ -1,0 +1,6 @@
+{
+  "name": "Community Hero",
+  "description": "AI-powered community issue reporting, verification, and resolution platform with interactive maps, duplicate detection, and AI assistant.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

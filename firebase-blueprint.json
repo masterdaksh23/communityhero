@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile containing gaming metrics, badges, and identification details",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique user UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "The display name of the user"
+        },
+        "email": {
+          "type": "string",
+          "description": "The email of the user"
+        },
+        "points": {
+          "type": "number",
+          "description": "Points earned through contributions"
+        },
+        "badges": {
+          "type": "array",
+          "description": "List of rewarded badges"
+        },
+        "trackedIssueIds": {
+          "type": "array",
+          "description": "List of issue IDs being tracked by the user"
+        }
+      },
+      "required": ["id", "name", "email", "points", "badges"]
+    },
+    "Issue": {
+      "title": "Issue",
+      "description": "Reported community issue detailing description, location, images, severity, status, and AI score",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique issue ID"
+        },
+        "category": {
+          "type": "string",
+          "description": "AI categorized issue type (e.g., Pothole, Water Leakage)"
+        },
+        "severity": {
+          "type": "string",
+          "description": "AI analyzed severity level (Low, Medium, High)"
+        },
+        "description": {
+          "type": "string",
+          "description": "User description of the issue"
+        },
+        "location": {
+          "type": "object",
+          "description": "Object with coordinates and address string"
+        },
+        "images": {
+          "type": "array",
+          "description": "Array of base64 images or storage URLs"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status flow (Reported, Verified, Assigned, In Progress, Resolved, Community Confirmed)"
+        },
+        "priorityScore": {
+          "type": "number",
+          "description": "AI priority scoring from 1-100"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of report creation"
+        },
+        "reporterId": {
+          "type": "string",
+          "description": "UID of the citizen who reported this"
+        },
+        "reporterName": {
+          "type": "string",
+          "description": "Name of the citizen who reported this"
+        },
+        "department": {
+          "type": "string",
+          "description": "Responsible department assigned by AI"
+        }
+      },
+      "required": ["id", "category", "severity", "description", "location", "images", "status", "priorityScore", "createdAt", "reporterId", "reporterName", "department"]
+    },
+    "Verification": {
+      "title": "Verification",
+      "description": "Community verifications/votes for a reported issue",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique verification ID"
+        },
+        "issueId": {
+          "type": "string",
+          "description": "Target issue ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of verifying volunteer/user"
+        },
+        "userName": {
+          "type": "string",
+          "description": "Name of verifying volunteer/user"
+        },
+        "response": {
+          "type": "string",
+          "description": "Confirm or Reject"
+        },
+        "evidenceUrl": {
+          "type": "string",
+          "description": "Optional additional photo/evidence"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of verification"
+        }
+      },
+      "required": ["id", "issueId", "userId", "userName", "response", "createdAt"]
+    },
+    "Leaderboard": {
+      "title": "Leaderboard",
+      "description": "Rankings of active community members",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "User UID"
+        },
+        "userName": {
+          "type": "string",
+          "description": "Display name"
+        },
+        "points": {
+          "type": "number",
+          "description": "User points"
+        },
+        "rank": {
+          "type": "number",
+          "description": "Current leaderboard rank"
+        }
+      },
+      "required": ["userId", "userName", "points", "rank"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "User" },
+      "description": "User accounts and metrics"
+    },
+    "/issues/{issueId}": {
+      "schema": { "$ref": "Issue" },
+      "description": "Main collection for community issues"
+    },
+    "/issues/{issueId}/verifications/{verificationId}": {
+      "schema": { "$ref": "Verification" },
+      "description": "Sub-collection of user verifications for a specific issue"
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "Leaderboard" },
+      "description": "High scores of the community champions"
+    }
+  }
+}
