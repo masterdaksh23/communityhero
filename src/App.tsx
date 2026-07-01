@@ -11,6 +11,7 @@ import {
 
 import { db, auth, handleFirestoreError, OperationType } from "./firebase";
 import { CommunityIssue, UserProfile, LeaderboardEntry, IssueVerification, IssueStatus } from "./types";
+import { Analytics } from '@vercel/analytics/react';
 
 // Import custom sub-components
 import InteractiveMap from "./components/InteractiveMap";
@@ -793,6 +794,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#09090b] font-sans text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+      <Analytics />
       
       {/* Top Beautiful Glass Header Banner */}
       <header className="sticky top-0 z-30 w-full border-b border-slate-900 bg-[#09090b]/80 backdrop-blur-md">
